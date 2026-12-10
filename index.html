@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>DigiMitra — स्मार्ट दस्तावेज़ पोर्टल</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      background-color: #f3f6fa;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .brand-font {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .scanner-guide {
+      box-shadow: 0 0 0 9999px rgba(15, 23, 42, 0.65);
+    }
+    @keyframes pulseRing {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.015); opacity: 0.92; }
+    }
+    .steady-frame {
+      animation: pulseRing 1.2s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-10">
+
+  <!-- मुख्य कंटेनर -->
+  <div class="max-w-md mx-auto bg-white min-h-screen shadow-sm border-x border-slate-100 flex flex-col">
+
+    <!-- हेडर: DigiMitra लोगो + हिंदी टैगलाइन + इंस्टेंट स्कैन बैज -->
+    <header class="sticky top-0 z-20 bg-white/95 backdrop-blur border-b border-slate-100 px-4 py-3.5">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <!-- DigiMitra आइकन -->
+          <svg width="42" height="42" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" class="shrink-0">
+            <defs>
+              <linearGradient id="dmGrad" x1="12" y1="15" x2="88" y2="85" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#0B4F9F" />
+                <stop offset="55%" stop-color="#0E7490" />
+                <stop offset="100%" stop-color="#16A34A" />
+              </linearGradient>
+            </defs>
+            <path d="M50 10C27.9 10 10 27.2 10 48.5C10 57.5 13.2 65.8 18.6 72.3L13.5 87.5C12.9 89.2 14.5 90.8 16.2 90.2L31.8 84.8C37.3 87.5 43.5 89 50 89C72.1 89 90 71.8 90 50.5C90 29.2 72.1 10 50 10Z" stroke="url(#dmGrad)" stroke-width="7.5" stroke-linejoin="round" fill="#ffffff"/>
+            <path d="M35 30H54L64 40V64C64 66.2 62.2 68 60 68H35C32.8 68 31 66.2 31 64V34C31 31.8 32.8 30 35 30Z" stroke="#0B4F9F" stroke-width="5" stroke-linejoin="round" fill="#F8FAFC"/>
+            <path d="M53 30V41H64" stroke="#0B4F9F" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="38" y1="47" x2="53" y2="47" stroke="#0B4F9F" stroke-width="4.5" stroke-linecap="round"/>
+            <line x1="38" y1="56" x2="48" y2="56" stroke="#0B4F9F" stroke-width="4.5" stroke-linecap="round"/>
+            <circle cx="64" cy="63" r="14" fill="#16A34A" stroke="#ffffff" stroke-width="3"/>
+            <path d="M58.5 63.2L62.2 66.8L69.8 59.2" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+
+          <!-- नाम और टैगलाइन (सिर्फ DigiMitra के नीचे) -->
+          <div class="flex flex-col leading-tight">
+            <div class="brand-font text-[22px] font-extrabold tracking-tight leading-none">
+              <span class="text-[#0B4F9F]">Digi</span><span class="text-[#16A34A]">Mitra</span>
+            </div>
+            <span class="text-[11.5px] font-semibold text-slate-500 mt-1">आपका भरोसेमंद डिजिटल साथी</span>
+          </div>
+        </div>
+
+        <!-- इंस्टेंट स्कैन बैज -->
+        <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-bold shrink-0">
+          <svg class="w-3.5 h-3.5 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/>
+          </svg>
+          <span>इंस्टेंट स्कैन</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- फॉर्म बॉडी -->
+    <main class="p-4 space-y-5 flex-1">
+
+      <!-- चरण 1: सेवा चयन -->
+      <section class="bg-slate-50/90 border border-slate-200/80 rounded-2xl p-4 space-y-3">
+        <div>
+          <h1 class="text-lg font-extrabold text-slate-900">अपनी सेवा चुनें</h1>
+          <p class="text-xs text-slate-500 mt-0.5">सेवा चुनते ही आवश्यक जानकारी और दस्तावेज़ नीचे दिखाई देंगे।</p>
+        </div>
+
+        <div>
+          <label for="serviceSelect" class="block text-xs font-bold text-slate-700 mb-1.5">आप कौन-सी सेवा लेना चाहते हैं?</label>
+          <select id="serviceSelect" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-3 text-sm font-semibold text-slate-800 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 outline-none">
+            <!-- JS द्वारा भरा जाएगा -->
+          </select>
+        </div>
+
+        <!-- सेवा शुल्क एवं समय सूचना कार्ड -->
+        <div id="serviceMetaCard" class="hidden rounded-xl bg-white border border-blue-100 p-3 text-xs space-y-1.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-bold text-[#0B4F9F]" id="metaFee">💰 सेवा शुल्क: —</span>
+            <span class="text-slate-600 font-medium" id="metaTime">⏳ समय: —</span>
+          </div>
+          <p id="metaNote" class="text-[11.5px] text-slate-500 leading-relaxed hidden"></p>
+        </div>
+      </section>
+
+      <!-- चरण 2: व्यक्तिगत / आवश्यक जानकारी -->
+      <section class="space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-base font-extrabold text-slate-900">आवश्यक जानकारी</h2>
+          <span class="text-[11px] font-semibold text-slate-400">सही विवरण भरें</span>
+        </div>
+
+        <div id="dynamicFieldsContainer" class="space-y-3 bg-white border border-slate-200 rounded-2xl p-4">
+          <!-- JS द्वारा चुनी गई सेवा के अनुसार फ़ील्ड्स बनेंगे -->
+        </div>
+      </section>
+
+      <!-- चरण 3: आवश्यक दस्तावेज़ -->
+      <section id="docsSection" class="space-y-3">
+        <div>
+          <h2 class="text-base font-extrabold text-slate-900">आवश्यक दस्तावेज़</h2>
+          <p class="text-xs text-slate-500 mt-0.5">कैमरा से साफ़ फ़ोटो खींचें या फ़ोन गैलरी से चुनें।</p>
+        </div>
+
+        <div id="dynamicDocsContainer" class="space-y-3">
+          <!-- JS द्वारा चुनी गई सेवा के अनुसार दस्तावेज़ कार्ड बनेंगे -->
+        </div>
+      </section>
+
+      <!-- चरण 4: कॉपी एवं WhatsApp शेयर बटन -->
+      <section class="pt-2 space-y-2.5">
+        <button id="shareWhatsappBtn" type="button" class="w-full py-3.5 px-4 rounded-xl bg-[#16A34A] hover:bg-emerald-700 active:scale-[0.99] text-white font-bold text-sm shadow-md shadow-emerald-600/20 flex items-center justify-center gap-2 transition">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+          </svg>
+          <span>WhatsApp पर साझा करें</span>
+        </button>
+
+        <button id="copyDetailsBtn" type="button" class="w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs flex items-center justify-center gap-1.5 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+          </svg>
+          <span>विवरण कॉपी करें (यदि केवल फ़ोटो जाए)</span>
+        </button>
+
+        <p id="statusToast" class="hidden text-center text-xs font-semibold py-2 px-3 rounded-lg bg-blue-50 text-[#0B4F9F] border border-blue-200"></p>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- फ़ुल-स्क्रीन ऑटो-कैप्चर कैमरा मोडल -->
+  <div id="cameraModal" class="fixed inset-0 z-50 bg-slate-950 hidden flex-col justify-between">
+    <!-- कैमरा टॉप बार -->
+    <div class="relative z-10 flex items-center justify-between px-4 py-3 bg-gradient-to-b from-black/80 to-transparent text-white">
+      <div>
+        <p class="text-[11px] text-emerald-400 font-bold uppercase tracking-wider">ऑटो-कैप्चर स्कैनर</p>
+        <h3 id="cameraDocTitle" class="text-sm font-bold truncate max-w-[220px]">दस्तावेज़ स्कैन करें</h3>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="torchBtn" type="button" class="hidden px-3 py-1.5 rounded-full bg-white/15 text-xs font-semibold backdrop-blur">
+          🔦 फ़्लैश
+        </button>
+        <button id="closeCameraBtn" type="button" class="px-3 py-1.5 rounded-full bg-rose-600/90 text-xs font-bold">
+          ✕ बंद करें
+        </button>
+      </div>
+    </div>
+
+    <!-- वीडियो व्यूफ़ाइंडर और फ़्रेम गाइड -->
+    <div class="relative flex-1 flex items-center justify-center overflow-hidden">
+      <video id="cameraVideo" autoplay playsinline class="w-full h-full object-cover"></video>
+      <div id="scanGuideBox" class="scanner-guide relative w-[86%] aspect-[1.58/1] max-w-sm rounded-2xl border-2 border-emerald-400 flex flex-col items-center justify-end p-3 transition-all">
+        <span id="stabilityText" class="px-3 py-1 rounded-full bg-black/70 text-white text-xs font-semibold backdrop-blur">
+          दस्तावेज़ को फ़्रेम के अंदर स्थिर रखें...
+        </span>
+      </div>
+    </div>
+
+    <!-- कैमरा बॉटम बार -->
+    <div class="relative z-10 px-4 py-5 bg-gradient-to-t from-black/90 to-transparent flex flex-col items-center gap-2">
+      <button id="manualCaptureBtn" type="button" class="w-16 h-16 rounded-full bg-white border-4 border-emerald-500 shadow-lg active:scale-95 transition flex items-center justify-center" title="फ़ोटो खींचें">
+        <span class="w-12 h-12 rounded-full bg-emerald-600 block"></span>
+      </button>
+      <p class="text-[11px] text-slate-300">स्थिर होने पर फ़ोटो अपने आप खिंच जाएगी या सफेद बटन दबाएं</p>
+    </div>
+  </div>
+
+  <!-- छिपा हुआ फ़ाइल इनपुट (गैलरी अपलोड के लिए) -->
+  <input type="file" id="hiddenFileInput" accept="image/*" class="hidden" />
+  <canvas id="processCanvas" class="hidden"></canvas>
+
+  <script>
+    /**
+     * ============================================================================
+     * DIGIMITRA SERVICES CONFIGURATION (यहाँ से आप खुद भी सेवाएँ, फ़ील्ड्स और दस्तावेज़ बदल सकते हैं)
+     * ============================================================================
+     * नया दस्तावेज़ जोड़ने के लिए: उस सेवा की `docs` सूची में नाम लिख दें।
+     * नई जानकारी जोड़ने के लिए: `fields` सूची में { id, label, placeholder, type, options } जोड़ दें।
+     */
+    const COMMON_FIELDS = {
+      applicantName: { id: "applicantName", label: "आवेदक का पूरा नाम", placeholder: "अपना पूरा नाम लिखें", type: "text" },
+      fatherName: { id: "fatherName", label: "पिता का नाम", placeholder: "पिता का पूरा नाम लिखें", type: "text" },
+      motherNameBi: { id: "motherName", label: "माता का नाम (हिंदी + English)", placeholder: "उदा. सुनीता देवी / Sunita Devi", type: "text" },
+      motherName: { id: "motherName", label: "माता का नाम", placeholder: "माता का पूरा नाम लिखें", type: "text" },
+      mobile: { id: "mobile", label: "मोबाइल नंबर", placeholder: "10 अंकों का मोबाइल नंबर", type: "tel" },
+      mobileAadhaar: { id: "mobile", label: "मोबाइल नंबर (आधार से लिंक)", placeholder: "10 अंकों का मोबाइल नंबर", type: "tel" },
+      mobileOtp: { id: "mobile", label: "मोबाइल नंबर (OTP के लिए)", placeholder: "10 अंकों का मोबाइल नंबर", type: "tel" },
+      oldMobileOtp: { id: "oldMobile", label: "पुराना मोबाइल नंबर (OTP के लिए)", placeholder: "पुराना 10 अंकों का नंबर", type: "tel" },
+      email: { id: "email", label: "ईमेल आईडी", placeholder: "example@email.com", type: "email" },
+      emailOpt: { id: "email", label: "ईमेल आईडी (यदि उपलब्ध हो)", placeholder: "example@email.com", type: "email" },
+      annualIncome: { id: "annualIncome", label: "परिवार की वार्षिक आय", placeholder: "उदा. ₹90,000", type: "text" },
+      casteName: { id: "casteName", label: "जाति का नाम", placeholder: "अपनी जाति लिखें", type: "text" },
+      occupation: { id: "occupation", label: "पेशा", placeholder: "उदा. छात्र / किसान / व्यवसाय / गृहिणी", type: "text" },
+      panchayatNagar: { id: "panchayatNagar", label: "पंचायत / नगर का नाम", placeholder: "पंचायत या नगर का नाम लिखें", type: "text" },
+      wardNo: { id: "wardNo", label: "वार्ड नंबर", placeholder: "वार्ड संख्या लिखें", type: "text" },
+      maritalStatus: {
+        id: "maritalStatus",
+        label: "वैवाहिक स्थिति",
+        type: "select",
+        options: ["अविवाहित (Single)", "विवाहित (Married)", "अन्य"]
+      },
+      qualification: { id: "qualification", label: "शैक्षणिक योग्यता", placeholder: "उदा. अशिक्षित / 8वीं / 10वीं / स्नातक", type: "text" },
+      currentStatus: { id: "currentStatus", label: "वर्तमान स्थिति", placeholder: "उदा. छात्र / नौकरी / व्यवसाय / अन्य", type: "text" },
+      emergencyContact: { id: "emergencyContact", label: "आपातकालीन संपर्क (नाम व मोबाइल नंबर)", placeholder: "नाम और 10 अंकों का नंबर लिखें", type: "text" },
+      // भूमि संबंधी फ़ील्ड्स
+      raiyatName: { id: "raiyatName", label: "रैयत का नाम", placeholder: "खतियान / रसीद के अनुसार रैयत का नाम", type: "text" },
+      district: { id: "district", label: "जिला", placeholder: "जिले का नाम लिखें", type: "text" },
+      anchal: { id: "anchal", label: "अंचल (Block)", placeholder: "अंचल का नाम लिखें", type: "text" },
+      halka: { id: "halka", label: "हल्का", placeholder: "हल्का संख्या / नाम लिखें", type: "text" },
+      mauza: { id: "mauza", label: "मौजा", placeholder: "मौजा का नाम लिखें", type: "text" },
+      khataKhesra: { id: "khataKhesra", label: "खाता / खेसरा / प्लॉट नंबर", placeholder: "जो उपलब्ध हो वह लिखें", type: "text" },
+      plotKhasra: { id: "plotKhasra", label: "प्लॉट / खसरा नंबर", placeholder: "प्लॉट या खसरा संख्या लिखें", type: "text" },
+      mutationYear: { id: "mutationYear", label: "दाखिल-खारिज आवेदन का वर्ष", placeholder: "उदा. 2024 या 2025", type: "text" },
+      extraDetails: { id: "extraDetails", label: "अन्य आवश्यक विवरण / सुधार का विवरण", placeholder: "जो भी विवरण या सुधार कराना हो लिखें", type: "textarea" }
+    };
+
+    const SERVICES_CONFIG = [
+      // ================= 1. प्रमाण पत्र सेवाएँ (6 सेवाएँ) =================
+      {
+        category: "प्रमाण पत्र सेवाएँ",
+        id: "income_cert",
+        name: "आय प्रमाण पत्र",
+        fee: "₹20",
+        time: "30–60 मिनट (कार्य समय में)",
+        note: "आवेदन जमा होने के बाद आगे की प्रक्रिया संबंधित सरकारी विभाग द्वारा की जाती है।",
+        fields: [
+          COMMON_FIELDS.applicantName,
+          COMMON_FIELDS.fatherName,
+          COMMON_FIELDS.motherNameBi,
+          COMMON_FIELDS.annualIncome,
+          COMMON_FIELDS.panchayatNagar,
+          COMMON_FIELDS.wardNo,
+          COMMON_FIELDS.mobile,
+          COMMON_FIELDS.emailOpt
+        ],
+        docs: [
+          "आधार कार्ड",
+          "पासपोर्ट साइज फोटो",
+          "हस्ताक्षर",
+          "माता/पिता का आय संबंधी दस्तावेज़ (वेतन/पेंशन पर्ची, ITR आदि)"
+        ]
+      },
+      {
+        category: "प्रमाण पत्र सेवाएँ",
+        id: "residence_cert",
+        name: "निवास प्रमाण पत्र",
+        fee: "₹20",
+        time: "30–60 मिनट (कार्य समय में)",
+        note: "आवेदन जमा होने के बाद आगे की प्रक्रिया संबंधित सरकारी विभाग द्वारा की जाती है।",
+        fields: [
+          COMMON_FIELDS.applicantName,
+          COMMON_FIELDS.fatherName,
+          COMMON_FIELDS.motherNameBi,
+          COMMON_FIELDS.panchayatNagar,
+          COMMON_FIELDS.wardNo,
+          COMMON_FIELDS.mobile,
+          COMMON_FIELDS.emailOpt
+        ],
+        docs: [
+          "आधार कार्ड",
+          "पासपोर्ट साइज फोटो",
+          "हस्ताक्षर",
+          "माता/पिता का वोटर आईडी, राशन कार्ड, बिजली बिल या भूमि दस्तावेज़"
+        ]
+      },
+      {
+        category: "प्रमाण पत्र सेवाएँ",
+        id: "caste_cert",
+        name: "जाति प्रमाण पत्र",
+        fee: "₹20",
+        time: "30–60 मिनट (कार्य समय में)",
+        note: "आवेदन जमा होने के बाद आगे की प्रक्रिया संबंधित सरकारी विभाग द्वारा की जाती है।",
+        fields: [
+          COMMON_FIELDS.applicantName,
+          COMMON_FIELDS.fatherName,
+          COMMON_FIELDS.motherNameBi,
+          COMMON_FIELDS.casteName,
+          COMMON_FIELDS.occupation,
+          COMMON_FIELDS.panchayatNagar,
+          COMMON_FIELDS.wardNo,
+          COMMON_FIELDS.mobile,
+          COMMON_FIELDS.emailOpt
+        ],
+        docs: [
+          "आधार कार्ड",
+          "पासपोर्ट साइज फोटो",
+          "हस्ताक्षर",
+          "माता/पिता या पूर्वज का दस्तावेज़ (खतियान, दानपत्र या भूमि दस्तावेज़)"
+        ]
+      },
+      {
+        category: "प्रमाण पत्र सेवाएँ",
+        id: "ncl_cert",
+        name: "NCL प्रमाण पत्र",
+        fee: "₹20",
+        time: "30–60 मिनट (कार्य समय में)",
+        note: "आवेदन जमा होने के बाद आगे की प्रक्रिया संबंधित सरकारी विभाग द्वारा की जाती है।",
+        fields: [
+          COMMON_FIELDS.applicantName,
+          COMMON_FIELDS.fatherName,
+          COMMON_FIELDS.motherNameBi,
+          COMMON_FIELDS.casteName,
+          COMMON_FIELDS.annualIncome,
+          COMMON_FIELDS.panchayatNagar,
+          COMMON_FIELDS.wardNo,
+          COMMON_FIELDS.mobile,
+          COMMON_FIELDS.emailOpt
+        ],
+        docs: [
+          "आधार कार्ड",
+          "पासपोर्ट साइज फोटो",
+          "हस्ताक्षर",
+          "Form-XI (आवेदक का स्वयं शपथ पत्र)"
+        ]
+      },
+      {
+        category: "प्रमाण पत्र सेवाएँ",
+        id: "ews_cert",
+        name: "EWS प्रमाण पत्र",
+        fee: "₹20",
+        time: "30–60 मिनट (कार्य समय में)",
+        note: "आवेदन जमा होने के बाद आगे की प्रक्रिया संबंधित सरकारी विभाग द्वारा की जाती है।",
+        fields: [
+          COMMON_FIELDS.applicantName,
+          COMMON_FIELDS.fatherName,
+          COMMON_FIELDS.motherNameBi,
+          COMMON_FIELDS.casteName,
+          COMMON_FIELDS.annualIncome,
+          COMMON_FIELDS.panchayatNagar,
+          COMMON_FIELDS.wardNo,
+          COMMON_FIELDS.mobile,
+          COMMON_FIELDS.emailOpt
+        ],
+        docs: [
+          "आधार कार्ड",
+          "पासपोर्ट साइज फोटो",
+          "हस्ताक्षर"
+        ]
+      },
+      {
+        category: "प्रमाण पत्र सेवाएँ",
+        id: "character_cert",
+        name: "चरित्र प्रमाण पत्र",
+        fee: "₹20",
+        time: "30–60 मिनट (कार्य समय में)",
+        note: "आवेदन जमा होने के बाद आगे की प्रक्रिया संबंधित सरकारी विभाग द्वारा की जाती है।",
+        fields: [
+          COMMON_FIELDS.applicantName,
+          COMMON_FIELDS.fatherName,
+          COMMON_FIELDS.motherNameBi,
+          COMMON_FIELDS.occupation,
+          COMMON_FIELDS.panchayatNagar,
+          COMMON_FIELDS.wardNo,
+          COMMON_FIELDS.mobile,
+          COMMON_FIELDS.emailOpt
+        ],
+        docs: [
+          "आधार कार्ड",
+          "पासपोर्ट साइज फोटो",
+          "हस्ताक्षर"
+        ]
+      },
+
+      // ================= 2. पहचान पत्र सेवाएँ (10 सेवाएँ) =================
+      {
+        category: "पहचान पत्र सेवाएँ",
+        id: "pan_new",
+        name: "नया PAN Card आवेदन",
+        fee: "₹150",
+        time: "30–60 मिनट (कार्य समय में)",
+        note: "e-PAN आपके ईमेल पर और फिजिकल PAN Card डाक द्वारा आपके पते पर भेजा जाएगा।",
+        fields: [
+          COMMON_FIELDS.applicantName,
+          COMMON_FIELDS.fatherName,
+          COMMON_FIELDS.mobileAadhaar,
+          COMMON_FIELDS.email
+        ],
+        docs: [
+          "आधार कार्ड",
+          "पासपोर्ट साइज फोटो",
+          "हस्ताक्षर"
+        ]
+      },
+      {
+        category: "पहचान पत्र सेवाएँ",
+        id: "pan_correction",
+        name: "PAN Card सुधार",
+        fee: "₹150",
+        time: "30–60 मिनट (कार्य समय में)",
+        note: "अलग-अलग सुधार के लिए अलग दस्तावेज़ लग सकते हैं।",
+        fields: [
+          COMMON_FIELDS.applicantName,
+          COMMON_FIELDS.mobileAadhaar,
+          COMMON_FIELDS.email,
+          COMMON_FIELDS.extraDetails
+        ],
+        docs: [
+          "PAN Card",
+          "आधार कार्ड",
+          "पासपोर्ट साइज फोटो",
+          "हस्ताक्षर",
+          "अन्य दस्तावेज़ (10वीं मार्कशीट, वोटर ID, पासपोर्ट आदि)"
+        ]
+      },
+      {
+        category: "पहचान पत्र सेवाएँ",
+        id: "pan_contact_update",
+        name: "PAN मोबाइल नंबर / ईमेल अपडेट",
+        fee: "₹30",
+        time: "10–15 मिनट (कार्य समय में)",
+        note: "अपडेट के दौरान मोबाइल नंबर और ईमेल आईडी पर OTP सत्यापन आवश्यक होगा।",
+        fields: [
+          COMMON_FIELDS.applicantName,
+          COMMON_FIELDS.mobile,
+          COMMON_FIELDS.email
+        ],
+        docs: [
+          "PAN Card",
+          "आधार कार्ड"
+        ]
+      },
+      {
+        category: "पहचान पत्र सेवाएँ",
+        id: "aadhaar_address",
+        name: "आधार पता सुधार (Address Update)",
+        fee: "₹100",
+        time: "30–60 मिनट या अधिक",
+        note: "OTP आधारित प्रक्रिया है, आधार से लिंक मोबाइल पर OTP सत्यापन आवश्यक होगा।",
+        fields: [
+          COMMON_FIELDS.applicantName,
+          COMMON_FIELDS.mobileOtp,
+          COMMON_FIELDS.extraDetails
+        ],
+        docs: [
+          "आधार कार्ड",
+          "पता प्रमाण दस्तावेज़ (वोटर ID, राशन कार्ड, बैंक पासबुक, बिजली बिल आदि)"
+        ]
+      },
+      {
+        category: "पहचान पत्र सेवाएँ",
+        id: "aadhaar_mobile",
+        name: "आधार मोबाइल नंबर अपडेट",
+        fee: "₹100",
+        time: "15–30 मिनट या अधिक",
+        note: "OTP पुराने मोबाइल नंबर पर आएगा, सत्यापन के बाद ही नया नंबर अपडेट होगा।",
+        fields: [
+          COMMON_FIELDS.applicantName,
+          COMMON_FIELDS.oldMobileOtp,
+          COMMON_FIELDS.mobile
+        ],
+        docs: [
+          "आधार कार्ड"
+        ]
+      },
+      {
+        category: "पहचान पत्र सेवाएँ",
+        id: "aadhaar_pvc",
+        name: "PVC आधार कार्ड",
+        fee: "₹100",
+        time: "15–20 मिनट (कार्ड डाक द्वारा 7–15 दिन)",
+        note: "आवेदन कन्फर्म करने के लिए OTP आवश्यक होगा।",
+        fields: [
+          COMMON_FIELDS.applicantName,
+          COMMON_FIELDS.mobileOtp
+        ],
+        docs: [
+          "आधार कार्ड"
+        ]
+      },
+      {
+        category: "पहचान पत्र सेवाएँ",
+        id: "voter_new",
+        name: "नया वोटर आईडी कार्ड आवेदन",
+        fee: "₹50",
+        time: "25–30 मिनट या अधिक",
+        note: "आवेदन पूरा होने के बाद आगे की प्रक्रिया संबंधित सरकारी विभाग द्वारा की जाती है।",
+        fields: [
+          COMMON_FIELDS.applicantName,
+          COMMON_FIELDS.mobile,
+          COMMON_FIELDS.emailOpt
+        ],
+        docs: [
+          "आधार कार्ड",
+          "पिता का आधार कार्ड",
+          "माता का आधार कार्ड",
+          "पासपोर्ट साइज फोटो",
+          "हस्ताक्षर / अंगूठे का निशान"
+        ]
+      },
+      {
+        category: "पहचान पत्र सेवाएँ",
+        id: "voter_correction",
+        name: "वोटर आईडी कार्ड सुधार",
+        fee: "₹50",
+        time: "25–30 मिनट या अधिक",
+        note: "जो सुधार कराना है उसका विवरण नीचे लिखें।",
+        fields: [
+          COMMON_FIELDS.applicantName,
+          COMMON_FIELDS.mobile,
+          COMMON_FIELDS.emailOpt,
+          COMMON_FIELDS.extraDetails
+        ],
+        docs: [
+          "वोटर आईडी कार्ड",
+          "अन्य सहायक दस्तावेज़ (आधार कार्ड, मार्कशीट, राशन कार्ड, बैंक पासबुक आदि)"
+        ]
+      },
+      {
+        category: "पहचान पत्र सेवाएँ",
+        id: "voter_duplicate",
+        name: "डुप्लीकेट वोटर आईडी कार्ड",
+        fee: "₹50",
+        time: "25–30 मिनट या अधिक",
+        note: "",
+        fields: [
+          COMMON_FIELDS.applicantName,
+          COMMON_FIELDS.mobile,
+          COMMON_FIELDS.email
+        ],
+        docs: [
+          "वोटर आईडी कार्ड"
+        ]
+      },
+      {
+        category: "पहचान पत्र सेवाएँ",
+        id: "passport_apply",
+        name: "पासपोर्ट आवेदन",
+        fee: "₹2600",
+        time: "30–60 मिनट या अधिक",
+        note: "आवेदन के बाद संबंधित दस्तावेज़ लेकर पासपोर्ट कार्यालय जाना होगा।",
+        fields: [
+          COMMON_FIELDS.applicantName,
+          COMMON_FIELDS.mobile,
+          COMMON_FIELDS.email,
+          COMMON_FIELDS.motherName,
+          COMMON_FIELDS.maritalStatus,
+          COMMON_FIELDS.qualification,
+          COMMON_FIELDS.currentStatus,
+          COMMON_FIELDS.emergencyContact
+        ],
+        docs: [
+          "आधार कार्ड",
+          "वोटर आईडी कार्ड (यदि उपलब्ध हो)",
+          "पैन कार्ड (यदि उपलब्ध हो)"
+        ]
+      },
+
+      // ================= 3. भूमि संबंधी सेवाएँ (11 सेवाएँ) =================
+      {
+        category: "भूमि संबंधी सेवाएँ",
+        id: "land_lagan_receipt",
+        name: "जमीन का लगान रसीद",
+        fee: "₹20 + बकाया लगान",
+        time: "10–30 मिनट (कार्य समय में)",
+        note: "लगान की बकाया राशि सरकारी पोर्टल पर उपलब्ध जानकारी के अनुसार होगी।",
+        fields: [
+          COMMON_FIELDS.raiyatName,
+          COMMON_FIELDS.district,
+          COMMON_FIELDS.anchal,
+          COMMON_FIELDS.halka,
+          COMMON_FIELDS.mauza,
+          COMMON_FIELDS.khataKhesra,
+          COMMON_FIELDS.mobile
+        ],
+        docs: []
+      },
+      {
+        category: "भूमि संबंधी सेवाएँ",
+        id: "land_lpc",
+        name: "LPC (भूमि स्वामित्व प्रमाण-पत्र)",
+        fee: "₹30",
+        time: "30–60 मिनट (कार्य समय में)",
+        note: "आवेदन जमा होने के बाद आगे की प्रक्रिया संबंधित सरकारी विभाग द्वारा की जाती है।",
+        fields: [
+          COMMON_FIELDS.applicantName,
+          COMMON_FIELDS.mobile
+        ],
+        docs: [
+          "आवेदक का आधार कार्ड",
+          "जमीन की लगान रसीद",
+          "घोषणा-पत्र"
+        ]
+      },
+      {
+        category: "भूमि संबंधी सेवाएँ",
+        id: "parimarjan_caste",
+        name: "परिमार्जन — जाति में सुधार",
+        fee: "₹50",
+        time: "30–60 मिनट या अधिक",
+        note: "",
+        fields: [
+          COMMON_FIELDS.raiyatName,
+          COMMON_FIELDS.district,
+          COMMON_FIELDS.anchal,
+          COMMON_FIELDS.halka,
+          COMMON_FIELDS.mauza,
+          COMMON_FIELDS.khataKhesra,
+          COMMON_FIELDS.mobile
+        ],
+        docs: [
+          "जाति प्रमाण पत्र"
+        ]
+      },
+      {
+        category: "भूमि संबंधी सेवाएँ",
+        id: "parimarjan_address",
+        name: "परिमार्जन — पता में सुधार",
+        fee: "₹50",
+        time: "30–60 मिनट या अधिक",
+        note: "",
+        fields: [
+          COMMON_FIELDS.raiyatName,
+          COMMON_FIELDS.district,
+          COMMON_FIELDS.anchal,
+          COMMON_FIELDS.halka,
+          COMMON_FIELDS.mauza,
+          COMMON_FIELDS.khataKhesra,
+          COMMON_FIELDS.mobile
+        ],
+        docs: [
+          "पता दस्तावेज़ (आधार / वोटर ID / राशन कार्ड / DL / पासपोर्ट / बिजली बिल में से कोई एक)"
+        ]
+      },
+      {
+        category: "भूमि संबंधी सेवाएँ",
+        id: "parimarjan_lagan",
+        name: "परिमार्जन — लगान में सुधार",
+        fee: "₹50",
+        time: "30–60 मिनट या अधिक",
+        note: "",
+        fields: [
+          COMMON_FIELDS.applicantName,
+          COMMON_FIELDS.mobile,
+          COMMON_FIELDS.extraDetails
+        ],
+        docs: [
+          "लगान रसीद"
+        ]
+      },
+      {
+        category: "भूमि संबंधी सेवाएँ",
+        id: "parimarjan_raiyat",
+        name: "परिमार्जन — रैयत की जानकारी में सुधार",
+        fee: "₹50",
+        time: "30–60 मिनट या अधिक",
+        note: "",
+        fields: [
+          COMMON_FIELDS.applicantName,
+          COMMON_FIELDS.mobile,
+          COMMON_FIELDS.extraDetails
+        ],
+        docs: [
+          "लगान रसीद / दाखिल-खारिज शुद्धि पत्र / जमाबंदी पंजी / दाखिल-खारिज आदेश (कोई एक)"
+        ]
+      },
+      {
+        category: "भूमि संबंधी सेवाएँ",
+        id: "parimarjan_land",
+        name: "परिमार्जन — जमीन की जानकारी में सुधार",
+        fee: "₹50",
+        time: "30–60 मिनट या अधिक",
+        note: "",
+        fields: [
+          COMMON_FIELDS.applicantName,
+          COMMON_FIELDS.mobile,
+          COMMON_FIELDS.extraDetails
+        ],
+        docs: [
+          "भूमि दस्तावेज़ (लगान रसीद / खतियान / दाखिल-खारिज आदेश / शुद्धि पत्र / दखल-कब्जा प्रमाण पत्र)"
+        ]
+      },
+      {
+        category: "भूमि संबंधी सेवाएँ",
+        id: "mutation_apply",
+        name: "दाखिल-खारिज (Mutation) आवेदन",
+        fee: "₹50",
+        time: "30–60 मिनट (कार्य समय में)",
+        note: "आवेदन जमा होने के बाद स्वीकृति एवं आगे की प्रक्रिया संबंधित सरकारी विभाग द्वारा की जाती है।",
+        fields: [
+          COMMON_FIELDS.applicantName,
+          COMMON_FIELDS.mobileAadhaar,
+          COMMON_FIELDS.emailOpt
+        ],
+        docs: [
+          "आधार कार्ड",
+          "जमीन की रजिस्ट्री / केवाला"
+        ]
+      },
+      {
+        category: "भूमि संबंधी सेवाएँ",
+        id: "mutation_shuddhi",
+        name: "दाखिल-खारिज शुद्धि पत्र",
+        fee: "₹10",
+        time: "15–20 मिनट या अधिक",
+        note: "यदि रसीद/पावती उपलब्ध नहीं है, तो नीचे रैयत का नाम, जिला, अंचल, प्लॉट नंबर व वर्ष भरें।",
+        fields: [
+          COMMON_FIELDS.raiyatName,
+          COMMON_FIELDS.district,
+          COMMON_FIELDS.anchal,
+          COMMON_FIELDS.plotKhasra,
+          COMMON_FIELDS.mutationYear,
+          COMMON_FIELDS.mobile
+        ],
+        docs: [
+          "दाखिल-खारिज आवेदन की रसीद / पावती (यदि उपलब्ध हो)"
+        ]
+      },
+      {
+        category: "भूमि संबंधी सेवाएँ",
+        id: "mutation_order",
+        name: "दाखिल-खारिज आदेश पत्र",
+        fee: "₹10",
+        time: "15–20 मिनट या अधिक",
+        note: "यदि रसीद/पावती उपलब्ध नहीं है, तो नीचे रैयत का नाम, जिला, अंचल, प्लॉट नंबर व वर्ष भरें।",
+        fields: [
+          COMMON_FIELDS.raiyatName,
+          COMMON_FIELDS.district,
+          COMMON_FIELDS.anchal,
+          COMMON_FIELDS.plotKhasra,
+          COMMON_FIELDS.mutationYear,
+          COMMON_FIELDS.mobile
+        ],
+        docs: [
+          "दाखिल-खारिज आवेदन की रसीद / पावती (यदि उपलब्ध हो)"
+        ]
+      },
+      {
+        category: "भूमि संबंधी सेवाएँ",
+        id: "jamabandi_copy",
+        name: "जमाबंदी पंजी प्रति",
+        fee: "₹10",
+        time: "10–20 मिनट (कार्य समय में)",
+        note: "जमाबंदी रिकॉर्ड उपलब्ध होने पर उसकी प्रति निकालकर उपलब्ध कराई जाएगी।",
+        fields: [
+          COMMON_FIELDS.raiyatName,
+          COMMON_FIELDS.district,
+          COMMON_FIELDS.anchal,
+          COMMON_FIELDS.halka,
+          COMMON_FIELDS.mauza,
+          COMMON_FIELDS.khataKhesra,
+          COMMON_FIELDS.mobile
+        ],
+        docs: []
+      },
+
+      // ================= 4. अन्य सेवा =================
+      {
+        category: "अन्य डिजिटल सेवाएँ",
+        id: "other_service",
+        name: "अन्य सेवा / ऑनलाइन आवेदन / टिकट बुकिंग",
+        fee: "सेवा अनुसार",
+        time: "कार्य समय में",
+        note: "अपनी आवश्यकता और आवश्यक दस्तावेज़ नीचे अपलोड करें।",
+        fields: [
+          COMMON_FIELDS.applicantName,
+          COMMON_FIELDS.mobile,
+          COMMON_FIELDS.emailOpt,
+          COMMON_FIELDS.extraDetails
+        ],
+        docs: [
+          "आधार कार्ड (यदि आवश्यक हो)",
+          "अन्य संबंधित दस्तावेज़ 1",
+          "अन्य संबंधित दस्तावेज़ 2"
+        ]
+      }
+    ];
+
+    // स्टेट वेरिएबल्स
+    let currentService = SERVICES_CONFIG[0];
+    let capturedFiles = {}; // { docIndex: { file: File, previewUrl: string, docName: string } }
+    let activeDocIndex = null;
+    let cameraStream = null;
+    let torchOn = false;
+    let autoCaptureTimer = null;
+
+    // DOM एलिमेंट्स
+    const serviceSelect = document.getElementById("serviceSelect");
+    const serviceMetaCard = document.getElementById("serviceMetaCard");
+    const metaFee = document.getElementById("metaFee");
+    const metaTime = document.getElementById("metaTime");
+    const metaNote = document.getElementById("metaNote");
+    const dynamicFieldsContainer = document.getElementById("dynamicFieldsContainer");
+    const docsSection = document.getElementById("docsSection");
+    const dynamicDocsContainer = document.getElementById("dynamicDocsContainer");
+    const shareWhatsappBtn = document.getElementById("shareWhatsappBtn");
+    const copyDetailsBtn = document.getElementById("copyDetailsBtn");
+    const statusToast = document.getElementById("statusToast");
+
+    // कैमरा एलिमेंट्स
+    const cameraModal = document.getElementById("cameraModal");
+    const cameraVideo = document.getElementById("cameraVideo");
+    const cameraDocTitle = document.getElementById("cameraDocTitle");
+    const scanGuideBox = document.getElementById("scanGuideBox");
+    const stabilityText = document.getElementById("stabilityText");
+    const manualCaptureBtn = document.getElementById("manualCaptureBtn");
+    const closeCameraBtn = document.getElementById("closeCameraBtn");
+    const torchBtn = document.getElementById("torchBtn");
+    const hiddenFileInput = document.getElementById("hiddenFileInput");
+    const processCanvas = document.getElementById("processCanvas");
+
+    // 1. ड्रॉपडाउन को श्रेणियों (Optgroup) के साथ भरना
+    function populateServiceDropdown() {
+      const categories = {};
+      SERVICES_CONFIG.forEach(srv => {
+        if (!categories[srv.category]) categories[srv.category] = [];
+        categories[srv.category].push(srv);
+      });
+
+      serviceSelect.innerHTML = "";
+      Object.keys(categories).forEach(catName => {
+        const group = document.createElement("optgroup");
+        group.label = `— ${catName} —`;
+        categories[catName].forEach(srv => {
+          const opt = document.createElement("option");
+          opt.value = srv.id;
+          opt.textContent = srv.name;
+          group.appendChild(opt);
+        });
+        serviceSelect.appendChild(group);
+      });
+    }
+
+    // 2. चुनी गई सेवा के अनुसार फॉर्म और दस्तावेज़ रेंडर करना
+    function renderServiceForm(serviceId) {
+      currentService = SERVICES_CONFIG.find(s => s.id === serviceId) || SERVICES_CONFIG[0];
+      capturedFiles = {};
+
+      // मेटा जानकारी (शुल्क, समय, नोट)
+      serviceMetaCard.classList.remove("hidden");
+      metaFee.textContent = `💰 सेवा शुल्क: ${currentService.fee}`;
+      metaTime.textContent = `⏳ समय: ${currentService.time}`;
+      if (currentService.note) {
+        metaNote.textContent = `📌 नोट: ${currentService.note}`;
+        metaNote.classList.remove("hidden");
+      } else {
+        metaNote.classList.add("hidden");
+      }
+
+      // फ़ील्ड्स रेंडर करना
+      dynamicFieldsContainer.innerHTML = "";
+      currentService.fields.forEach(f => {
+        const wrapper = document.createElement("div");
+        const label = document.createElement("label");
+        label.className = "block text-xs font-bold text-slate-700 mb-1";
+        label.textContent = f.label;
+        wrapper.appendChild(label);
+
+        if (f.type === "select") {
+          const sel = document.createElement("select");
+          sel.dataset.fieldLabel = f.label;
+          sel.className = "service-input w-full rounded-xl border border-slate-300 bg-slate-50/50 px-3.5 py-2.5 text-sm text-slate-800 focus:bg-white focus:border-emerald-600 outline-none";
+          f.options.forEach(optText => {
+            const o = document.createElement("option");
+            o.value = optText;
+            o.textContent = optText;
+            sel.appendChild(o);
+          });
+          wrapper.appendChild(sel);
+        } else if (f.type === "textarea") {
+          const ta = document.createElement("textarea");
+          ta.rows = 2;
+          ta.dataset.fieldLabel = f.label;
+          ta.placeholder = f.placeholder || "";
+          ta.className = "service-input w-full rounded-xl border border-slate-300 bg-slate-50/50 px-3.5 py-2.5 text-sm text-slate-800 focus:bg-white focus:border-emerald-600 outline-none";
+          wrapper.appendChild(ta);
+        } else {
+          const inp = document.createElement("input");
+          inp.type = f.type || "text";
+          inp.dataset.fieldLabel = f.label;
+          inp.placeholder = f.placeholder || "";
+          inp.className = "service-input w-full rounded-xl border border-slate-300 bg-slate-50/50 px-3.5 py-2.5 text-sm text-slate-800 focus:bg-white focus:border-emerald-600 outline-none";
+          wrapper.appendChild(inp);
+        }
+
+        dynamicFieldsContainer.appendChild(wrapper);
+      });
+
+      // दस्तावेज़ बॉक्स रेंडर करना
+      dynamicDocsContainer.innerHTML = "";
+      if (!currentService.docs || currentService.docs.length === 0) {
+        docsSection.classList.add("hidden");
+      } else {
+        docsSection.classList.remove("hidden");
+        currentService.docs.forEach((docName, idx) => {
+          const card = document.createElement("div");
+          card.id = `doc-card-${idx}`;
+          card.className = "rounded-2xl border border-slate-200 bg-white p-3.5 space-y-2.5 transition";
+
+          card.innerHTML = `
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="w-6 h-6 rounded-lg bg-blue-50 text-[#0B4F9F] flex items-center justify-center text-xs font-extrabold shrink-0">${idx + 1}</span>
+                <h3 class="text-sm font-bold text-slate-800 leading-snug">${docName}</h3>
+              </div>
+              <span id="doc-badge-${idx}" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-500 shrink-0">बाकी</span>
+            </div>
+
+            <div id="doc-preview-wrap-${idx}" class="hidden relative rounded-xl overflow-hidden border border-emerald-200 bg-slate-50">
+              <img id="doc-preview-img-${idx}" src="" alt="${docName}" class="w-full max-h-44 object-contain mx-auto" />
+              <button type="button" onclick="removeDoc(${idx})" class="absolute top-2 right-2 px-2.5 py-1 rounded-lg bg-rose-600 text-white text-[11px] font-bold shadow">
+                हटाएं
+              </button>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" onclick="openScannerForDoc(${idx})" class="py-2.5 px-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 font-bold text-xs flex items-center justify-center gap-1.5 transition">
+                <span>📷 कैमरा से खींचें</span>
+              </button>
+              <button type="button" onclick="triggerGalleryUpload(${idx})" class="py-2.5 px-3 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 font-bold text-xs flex items-center justify-center gap-1.5 transition">
+                <span>📁 गैलरी से चुनें</span>
+              </button>
+            </div>
+          `;
+          dynamicDocsContainer.appendChild(card);
+        });
+      }
+    }
+
+    // 3. दस्तावेज़ हटाना
+    window.removeDoc = function(idx) {
+      if (capturedFiles[idx]?.previewUrl) {
+        URL.revokeObjectURL(capturedFiles[idx].previewUrl);
+      }
+      delete capturedFiles[idx];
+      document.getElementById(`doc-preview-wrap-${idx}`).classList.add("hidden");
+      const badge = document.getElementById(`doc-badge-${idx}`);
+      badge.textContent = "बाकी";
+      badge.className = "text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-500 shrink-0";
+      document.getElementById(`doc-card-${idx}`).classList.remove("border-emerald-400", "bg-emerald-50/20");
+    };
+
+    // 4. इमेज को कंप्रेस करके साफ़ JPEG फ़ाइल बनाना
+    function saveProcessedImage(idx, sourceCanvas) {
+      const docName = currentService.docs[idx] || `Document_${idx + 1}`;
+      const nameInput = document.querySelector('.service-input');
+      const rawUser = (nameInput && nameInput.value.trim()) ? nameInput.value.trim().replace(/\s+/g, "_") : "DigiMitra_Client";
+      const safeDoc = docName.replace(/[^ऀ-ॿa-zA-Z0-9]+/g, "_").replace(/^_|_$/g, "");
+      const fileName = `${rawUser}_${safeDoc}.jpg`;
+
+      sourceCanvas.toBlob(blob => {
+        if (!blob) return;
+        const file = new File([blob], fileName, { type: "image/jpeg" });
+        const previewUrl = URL.createObjectURL(blob);
+
+        capturedFiles[idx] = { file, previewUrl, docName };
+
+        const imgEl = document.getElementById(`doc-preview-img-${idx}`);
+        imgEl.src = previewUrl;
+        document.getElementById(`doc-preview-wrap-${idx}`).classList.remove("hidden");
+
+        const badge = document.getElementById(`doc-badge-${idx}`);
+        badge.textContent = "✓ तैयार";
+        badge.className = "text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 shrink-0";
+        document.getElementById(`doc-card-${idx}`).classList.add("border-emerald-400", "bg-emerald-50/20");
+      }, "image/jpeg", 0.84);
+    }
+
+    // 5. गैलरी अपलोड हैंडलर
+    window.triggerGalleryUpload = function(idx) {
+      activeDocIndex = idx;
+      hiddenFileInput.value = "";
+      hiddenFileInput.click();
+    };
+
+    hiddenFileInput.addEventListener("change", e => {
+      const file = e.target.files[0];
+      if (!file || activeDocIndex === null) return;
+      const img = new Image();
+      img.onload = () => {
+        const maxDim = 1350;
+        let w = img.width;
+        let h = img.height;
+        if (w > maxDim || h > maxDim) {
+          if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+          else { w = Math.round((w * maxDim) / h); h = maxDim; }
+        }
+        processCanvas.width = w;
+        processCanvas.height = h;
+        const ctx = processCanvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, w, h);
+        saveProcessedImage(activeDocIndex, processCanvas);
+      };
+      img.src = URL.createObjectURL(file);
+    });
+
+    // 6. लाइव ऑटो-कैप्चर कैमरा स्कैनर
+    window.openScannerForDoc = async function(idx) {
+      activeDocIndex = idx;
+      cameraDocTitle.textContent = currentService.docs[idx] || "दस्तावेज़ स्कैन";
+      cameraModal.classList.remove("hidden");
+      cameraModal.classList.add("flex");
+      stabilityText.textContent = "दस्तावेज़ को फ़्रेम के अंदर स्थिर रखें...";
+      scanGuideBox.classList.remove("steady-frame", "border-amber-400");
+      scanGuideBox.classList.add("border-emerald-400");
+
+      try {
+        cameraStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { ideal: "environment" }, width: { ideal: 1920 }, height: { ideal: 1080 } },
+          audio: false
+        });
+        cameraVideo.srcObject = cameraStream;
+
+        // फ़्लैश (Torch) चेक
+        const track = cameraStream.getVideoTracks()[0];
+        const caps = track.getCapabilities ? track.getCapabilities() : {};
+        if (caps.torch) {
+          torchBtn.classList.remove("hidden");
+        } else {
+          torchBtn.classList.add("hidden");
+        }
+
+        startAutoStabilityDetection();
+      } catch (err) {
+        closeScanner();
+        showToast("कैमरा अनुमति नहीं मिली — कृपया 'गैलरी से चुनें' का उपयोग करें।");
+      }
+    };
+
+    function startAutoStabilityDetection() {
+      clearInterval(autoCaptureTimer);
+      let prevFrame = null;
+      let steadyCount = 0;
+      const sampleCanvas = document.createElement("canvas");
+      sampleCanvas.width = 64;
+      sampleCanvas.height = 48;
+      const sCtx = sampleCanvas.getContext("2d", { willReadFrequently: true });
+
+      autoCaptureTimer = setInterval(() => {
+        if (!cameraStream || cameraVideo.readyState < 2) return;
+        sCtx.drawImage(cameraVideo, 0, 0, 64, 48);
+        const frame = sCtx.getImageData(0, 0, 64, 48).data;
+
+        if (prevFrame) {
+          let diff = 0;
+          for (let i = 0; i < frame.length; i += 16) {
+            diff += Math.abs(frame[i] - prevFrame[i]);
+          }
+          const avgDiff = diff / (frame.length / 16);
+
+          if (avgDiff < 7.5) {
+            steadyCount++;
+            scanGuideBox.classList.add("steady-frame");
+            stabilityText.textContent = `स्थिर है... कैप्चर हो रहा है (${Math.min(steadyCount, 3)}/3)`;
+            if (steadyCount >= 3) {
+              clearInterval(autoCaptureTimer);
+              captureFromVideo();
+            }
+          } else {
+            steadyCount = 0;
+            scanGuideBox.classList.remove("steady-frame");
+            stabilityText.textContent = "फ़ोन को थोड़ा स्थिर रखें...";
+          }
+        }
+        prevFrame = frame;
+      }, 450);
+    }
+
+    function captureFromVideo() {
+      if (!cameraStream || activeDocIndex === null) return;
+      const vw = cameraVideo.videoWidth;
+      const vh = cameraVideo.videoHeight;
+      if (!vw || !vh) return;
+
+      const maxDim = 1400;
+      let w = vw;
+      let h = vh;
+      if (w > maxDim || h > maxDim) {
+        if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+        else { w = Math.round((w * maxDim) / h); h = maxDim; }
+      }
+      processCanvas.width = w;
+      processCanvas.height = h;
+      const ctx = processCanvas.getContext("2d");
+      ctx.drawImage(cameraVideo, 0, 0, w, h);
+
+      saveProcessedImage(activeDocIndex, processCanvas);
+      closeScanner();
+      showToast("✓ दस्तावेज़ साफ़ स्कैन हो गया है!");
+    }
+
+    function closeScanner() {
+      clearInterval(autoCaptureTimer);
+      if (cameraStream) {
+        cameraStream.getTracks().forEach(t => t.stop());
+        cameraStream = null;
+      }
+      torchOn = false;
+      cameraModal.classList.add("hidden");
+      cameraModal.classList.remove("flex");
+    }
+
+    manualCaptureBtn.addEventListener("click", captureFromVideo);
+    closeCameraBtn.addEventListener("click", closeScanner);
+
+    torchBtn.addEventListener("click", async () => {
+      if (!cameraStream) return;
+      const track = cameraStream.getVideoTracks()[0];
+      try {
+        torchOn = !torchOn;
+        await track.applyConstraints({ advanced: [{ torch: torchOn }] });
+        torchBtn.textContent = torchOn ? "🔦 फ़्लैश बंद" : "🔦 फ़्लैश";
+      } catch (e) {}
+    });
+
+    // 7. फ़ॉर्मेटेड WhatsApp टेक्स्ट तैयार करना
+    function buildFormattedMessage() {
+      let lines = [
+        `🙏 *DigiMitra — नया सेवा आवेदन*`,
+        `📌 *सेवा:* ${currentService.name} (${currentService.category})`,
+        `💰 *सेवा शुल्क:* ${currentService.fee}`,
+        `━━━━━━━━━━━━━━━`,
+        `📋 *आवेदक का विवरण:*`
+      ];
+
+      const inputs = document.querySelectorAll(".service-input");
+      inputs.forEach(el => {
+        const label = el.dataset.fieldLabel;
+        const val = el.value.trim();
+        lines.push(`• *${label}:* ${val || "—"}`);
+      });
+
+      const attachedDocs = Object.values(capturedFiles).map(item => item.docName);
+      if (attachedDocs.length > 0) {
+        lines.push(`━━━━━━━━━━━━━━━`);
+        lines.push(`📎 *संलग्न दस्तावेज़ (${attachedDocs.length}):*`);
+        attachedDocs.forEach((d, i) => lines.push(`${i + 1}. ${d}`));
+      }
+
+      return lines.join("\n");
+    }
+
+    function showToast(msg) {
+      statusToast.textContent = msg;
+      statusToast.classList.remove("hidden");
+      setTimeout(() => statusToast.classList.add("hidden"), 4500);
+    }
+
+    // 8. कॉपी और WhatsApp शेयर बटन
+    copyDetailsBtn.addEventListener("click", async () => {
+      const text = buildFormattedMessage();
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast("✓ पूरा विवरण कॉपी हो गया है! अब WhatsApp में पेस्ट कर सकते हैं।");
+      } catch (err) {
+        showToast("विवरण कॉपी नहीं हो सका, कृपया मैन्युअल रूप से कॉपी करें।");
+      }
+    });
+
+    shareWhatsappBtn.addEventListener("click", async () => {
+      const text = buildFormattedMessage();
+      const filesArray = Object.values(capturedFiles).map(item => item.file);
+
+      // पहले क्लिपबोर्ड में भी सुरक्षित रख लें ताकि ज़रूरत पड़ने पर पेस्ट हो सके
+      try { await navigator.clipboard.writeText(text); } catch (e) {}
+
+      if (navigator.share) {
+        try {
+          const shareData = { title: `DigiMitra - ${currentService.name}`, text };
+          if (filesArray.length > 0 && navigator.canShare && navigator.canShare({ files: filesArray })) {
+            shareData.files = filesArray;
+          }
+          await navigator.share(shareData);
+          return;
+        } catch (err) {
+          if (err.name === "AbortError") return;
+        }
+      }
+
+      // फ़ॉलबैक: यदि ब्राउज़र फ़ाइल शेयर सपोर्ट नहीं करता तो सीधे WhatsApp टेक्स्ट लिंक खोलें
+      const waUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`;
+      window.open(waUrl, "_blank");
+    });
+
+    // प्रारंभिक लोड
+    serviceSelect.addEventListener("change", e => renderServiceForm(e.target.value));
+    populateServiceDropdown();
+    renderServiceForm(SERVICES_CONFIG[0].id);
+  </script>
+</body>
+</html>
